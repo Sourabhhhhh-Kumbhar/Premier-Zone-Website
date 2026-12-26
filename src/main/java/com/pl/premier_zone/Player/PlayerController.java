@@ -1,10 +1,9 @@
 package com.pl.premier_zone.Player;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -30,7 +29,7 @@ public class PlayerController
             ){
         if(team != null && position != null)
         {
-            return playerService.getPlayersByTeamAndPosition(team, position)
+            return playerService.getPlayersByTeamAndPosition(team, position);
         }
         else if(team != null)
         {
@@ -46,5 +45,34 @@ public class PlayerController
         }else{
             return playerService.getPlayers();
         }
+    }
+
+    @PostMapping
+    public ResponseEntity<Player> addPlayer(@RequestBody Player player)
+    {
+        Player createdPlayer = playerService.addPlayer(player);
+        return new ResponseEntity<>(createdPlayer, HttpStatus.CREATED);
+    }
+
+    @PutMapping
+    public ResponseEntity<Player> updatePlayer(@RequestBody Player player)
+    {
+        Player resultPlayer = playerService.updatePlayer(player);
+
+        if(resultPlayer != null)
+        {
+            return new ResponseEntity<>(resultPlayer, HttpStatus.OK);
+        }
+        else
+        {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+    }
+
+    @DeleteMapping("/{playerName}")
+    public ResponseEntity<String> deletePlayer(@PathVariable String playerName)
+    {
+        playerService.deletePlayer(playerName);
+        return new ResponseEntity<>("Player Deleted Successfully",HttpStatus.OK);
     }
 }
