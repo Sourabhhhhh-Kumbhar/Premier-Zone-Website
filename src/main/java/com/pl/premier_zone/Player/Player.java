@@ -6,28 +6,36 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name="player_stats")
+@Table(name="player_statistic")
 public class Player
 {
     @Id
-    @Column(name = "name", unique = true)
+    @Column(name = "player_name", unique = true)
     private String name;
     private String nation;
     private String position;
 
     private Integer age;
+    @Column(name = "matches_played")
     private Integer mp;
     private Integer starts;
 
+    @Column(name = "minutes_played")
     private Double min;
     private Double goals;
     private Double assists;
+    @Column(name = "penalties_scored")
     private Double penalties;
+    @Column(name = "yellow_cards")
     private Double yellowCards;
+    @Column(name = "red_cards")
     private Double redCards;
+    @Column(name = "expected_goals")
     private Double expectedGoals;
+    @Column(name = "expected_assists")
     private Double expectedAssists;
 
+    @Column(name = "team_name")
     private String team;
 
     public Player() {

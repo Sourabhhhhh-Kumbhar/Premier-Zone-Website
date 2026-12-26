@@ -28,13 +28,16 @@ public class PlayerService
     public List<Player> getPlayersFromTeam(String teamName)
     {
         return playerRepository.findAll().stream()
-                .filter(player -> teamName.equals(player.getTeam()))
+                .filter(player -> player.getTeam() != null)
+                .filter(player -> player.getTeam().equalsIgnoreCase(teamName))
+                .filter(player -> player.getPosition() != null)
                 .collect(Collectors.toList());
     }
 
     public List<Player> getPlayersByName(String searchText)
     {
         return playerRepository.findAll().stream()
+                .filter(player -> player.getName() != null)
                 .filter(player -> player.getName().toLowerCase().contains(searchText.toLowerCase()))
                 .collect(Collectors.toList());
     }
@@ -42,23 +45,24 @@ public class PlayerService
     public List<Player> getPlayersByPosition(String searchText)
     {
         return playerRepository.findAll().stream()
-                .filter(player ->
-                        player.getPosition().toLowerCase().contains(searchText.toLowerCase()))
+                .filter(player -> player.getPosition() != null)
+                .filter(player -> player.getPosition().toLowerCase().contains(searchText.toLowerCase()))
                 .collect(Collectors.toList());
     }
 
     public List<Player> getPlayersByNation(String searchText)
     {
         return playerRepository.findAll().stream()
-                .filter(player ->
-                        player.getNation().toLowerCase().contains(searchText.toLowerCase()))
+                .filter(player -> player.getNation() != null)
+                .filter(player -> player.getNation().toLowerCase().contains(searchText.toLowerCase()))
                 .collect(Collectors.toList());
     }
 
     public List<Player> getPlayersByTeamAndPosition(String team, String position)
     {
         return playerRepository.findAll().stream()
-                .filter(player -> team.equals(player.getTeam()) && position.equals(player.getPosition()))
+                .filter(player -> player.getTeam() != null && player.getTeam().equalsIgnoreCase(team))
+                .filter(player -> player.getPosition() != null && player.getPosition().equalsIgnoreCase(position))
                 .collect(Collectors.toList());
     }
 
