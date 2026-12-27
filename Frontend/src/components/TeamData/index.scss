@@ -52,6 +52,134 @@
   }
 }
 
+.player-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+
+  .status-message {
+    color: #2e7d32;
+    font-size: 14px;
+    margin: 0;
+  }
+}
+
+.add-player-button {
+  padding: 10px 18px;
+  background-color: #37003c;
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #5b0063;
+  }
+}
+
+.add-player-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 15px;
+  padding: 20px;
+  margin-bottom: 25px;
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+
+  h2 {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 22px;
+    color: #333;
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  input,
+  select {
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .form-error {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: #c62828;
+    font-size: 14px;
+  }
+
+  .form-buttons {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+  }
+
+  .submit-player-button {
+    padding: 10px 18px;
+    background-color: #37003c;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #5b0063;
+    }
+
+    &:disabled {
+      background-color: #999999;
+      cursor: not-allowed;
+    }
+  }
+
+  .cancel-player-button {
+    padding: 10px 18px;
+    background-color: #cccccc;
+    color: #333;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #bbbbbb;
+    }
+  }
+}
+
+.delete-player-button {
+  padding: 6px 12px;
+  background-color: #c62828;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #a01f1f;
+  }
+}
+
 .show-more-button {
   opacity: 0;
   transition: opacity 1s ease-in-out;
