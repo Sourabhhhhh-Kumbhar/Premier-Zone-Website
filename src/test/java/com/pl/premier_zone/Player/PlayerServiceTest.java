@@ -335,4 +335,35 @@ class PlayerServiceTest
         // 5. Verify repository call
         verify(playerRepository, times(1)).findAll();
     }
+
+    //Search Players By Name
+    @Test
+    void shouldSearchPlayersByNation() {
+
+        // 1. Create sample players
+        Player player1 = new Player("Erling Haaland");
+        player1.setNation("Norway");
+
+        Player player2 = new Player("Kevin De Bruyne");
+        player2.setNation("Belgium");
+
+        Player player3 = new Player("Martin Odegaard");
+        player3.setNation("Norway");
+
+        // 2. Prepare repository response
+        List<Player> players = Arrays.asList(player1, player2, player3);
+
+        when(playerRepository.findAll()).thenReturn(players);
+
+        // 3. Search by nation
+        List<Player> result = playerService.getPlayersByNation("Norway");
+
+        // 4. Verify results
+        assertEquals(2, result.size());
+        assertEquals("Erling Haaland", result.get(0).getName());
+        assertEquals("Martin Odegaard", result.get(1).getName());
+
+        // 5. Verify repository call
+        verify(playerRepository, times(1)).findAll();
+    }
 }
