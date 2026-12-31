@@ -48,10 +48,21 @@ public class PlayerController
     }
 
     @PostMapping
-    public ResponseEntity<Player> addPlayer(@RequestBody Player player)
+    public ResponseEntity<?> addPlayer(@RequestBody Player player)
     {
-        Player createdPlayer = playerService.addPlayer(player);
-        return new ResponseEntity<>(createdPlayer, HttpStatus.CREATED);
+        try
+        {
+            Player createdPlayer = playerService.addPlayer(player);
+            return new ResponseEntity<>(createdPlayer, HttpStatus.CREATED);
+        }
+        catch(IllegalStateException exception)
+        {
+            return new ResponseEntity<>(exception.getMessage(), HttpStatus.CONFLICT);
+        }
+        catch(IllegalArgumentException exception)
+        {
+            return new ResponseEntity<>(exception.getMessage(), HttpStatus.BAD_REQUEST);
+        }
     }
 
     @PutMapping
@@ -72,7 +83,14 @@ public class PlayerController
     @DeleteMapping("/{playerName}")
     public ResponseEntity<String> deletePlayer(@PathVariable String playerName)
     {
-        playerService.deletePlayer(playerName);
-        return new ResponseEntity<>("Player Deleted Successfully",HttpStatus.OK);
+        try
+        {
+            playerService.deletePlayer(playerName);
+            return new ResponseEntity<>("Player Deleted Successfully",HttpStatus.OK);
+        }
+        catch(IllegalStateException exception)
+        {
+            return new ResponseEntity<>(exception.getMessage(),HttpStatus.NOT_FOUND);
+        }
     }
 }

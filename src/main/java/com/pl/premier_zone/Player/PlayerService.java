@@ -68,6 +68,14 @@ public class PlayerService
 
     public Player addPlayer(Player player)
     {
+        if(player.getName() == null || player.getName().isBlank())
+        {
+            throw new IllegalArgumentException("Player name is required");
+        }
+        if(playerRepository.existsById(player.getName()))
+        {
+            throw new IllegalStateException("Player with name \"" + player.getName() + "\" already exists");
+        }
         playerRepository.save(player);
         return player;
     }
@@ -93,6 +101,10 @@ public class PlayerService
     @Transactional
     public void deletePlayer(String playerName)
     {
+        if(!playerRepository.existsById(playerName))
+        {
+            throw new IllegalStateException("Player with name \"" + playerName + "\" does not exist");
+        }
         playerRepository.deleteById(playerName);
     }
 }

@@ -10,12 +10,11 @@
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
-      <module name="Backend" target="25" />
+      <module name="premier-zone" target="25" />
     </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
-      <module name="Backend" options="-parameters" />
       <module name="premier-zone" options="-parameters" />
     </option>
   </component>
